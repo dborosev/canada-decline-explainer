@@ -152,36 +152,36 @@
     .overlay-text.instant { transition: none; }
 
     .title-text {
-      font-size: 48px;
+      font-size: 52px;
       font-weight: 700;
       text-align: center;
     }
     .subtitle-text {
-      font-size: 26px;
+      font-size: 44px;
       text-align: center;
       margin-top: 8px;
       opacity: 0.7;
     }
     .label-text {
-      font-size: 24px;
+      font-size: 44px;
       font-weight: 600;
     }
     .explain-text {
-      font-size: 20px;
-      max-width: 520px;
+      font-size: 38px;
+      max-width: 620px;
       line-height: 1.5;
     }
     .big-label {
-      font-size: 34px;
+      font-size: 56px;
       font-weight: 700;
     }
     .highlight-text {
-      font-size: 28px;
+      font-size: 48px;
       font-weight: 700;
     }
     .mono-text {
       font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
-      font-size: 16px;
+      font-size: 30px;
       line-height: 1.6;
     }
 
@@ -395,13 +395,13 @@ function scene1_step0(animate) {
 }
 
 function scene1_step1(animate) {
-  var t = addOverlay('title', "Canada's Decline", 140, 360, 'title-text');
+  var t = addOverlay('title', "Canada's Decline", 140, 350, 'title-text');
   t.style.width = '620px';
   show(t, animate, 100);
 }
 
 function scene1_step2(animate) {
-  var s = addOverlay('sub', 'What went wrong in 10 years?', 250, 420, 'subtitle-text');
+  var s = addOverlay('sub', 'What went wrong in 10 years?', 170, 420, 'subtitle-text');
   show(s, animate, 100);
 }
 
@@ -414,20 +414,20 @@ function scene2_step0(animate) {
     { type: 'circle', x: 840, y: 60, size: 30 },
     { type: 'rect', x: 800, y: 460, w: 50, h: 35 }
   ]);
-  var lbl = addOverlay('s2lbl', 'The Numbers', 30, 15, 'big-label');
+  var lbl = addOverlay('s2lbl', 'The Numbers', 30, 10, 'big-label');
   show(lbl, animate, 0);
 
   // Axes
   var chartX = 130;
-  var chartY = 80;
+  var chartY = 90;
   var chartW = 650;
-  var chartH = 350;
+  var chartH = 330;
   rc.line(chartX, chartY, chartX, chartY + chartH, roughOpts(WHITE));
   rc.line(chartX, chartY + chartH, chartX + chartW, chartY + chartH, roughOpts(WHITE));
 
   // Y-axis label
-  var yLbl = addOverlay('ylbl', 'Index (2015 = 100)', 10, 60, 'label-text');
-  yLbl.style.fontSize = '18px';
+  var yLbl = addOverlay('ylbl', 'Index (2015 = 100)', 5, 50, 'label-text');
+  yLbl.style.fontSize = '28px';
   yLbl.style.transform = 'rotate(-90deg)';
   yLbl.style.transformOrigin = 'left top';
   yLbl.style.color = 'rgba(255,255,255,0.5)';
@@ -437,8 +437,8 @@ function scene2_step0(animate) {
   var years = ['2015', '2017', '2019', '2021', '2023', '2025'];
   for (var i = 0; i < years.length; i++) {
     var xPos = chartX + (i / (years.length - 1)) * chartW;
-    var yl = addOverlay('yr' + i, years[i], xPos - 15, chartY + chartH + 10, 'label-text');
-    yl.style.fontSize = '16px';
+    var yl = addOverlay('yr' + i, years[i], xPos - 22, chartY + chartH + 10, 'label-text');
+    yl.style.fontSize = '26px';
     yl.style.color = 'rgba(255,255,255,0.5)';
     show(yl, animate, 0);
   }
@@ -447,8 +447,8 @@ function scene2_step0(animate) {
   var ticks = ['80', '90', '100', '110', '120'];
   for (var j = 0; j < ticks.length; j++) {
     var yPos = chartY + chartH - (j / (ticks.length - 1)) * chartH;
-    var tk = addOverlay('tk' + j, ticks[j], chartX - 40, yPos - 10, 'label-text');
-    tk.style.fontSize = '14px';
+    var tk = addOverlay('tk' + j, ticks[j], chartX - 50, yPos - 14, 'label-text');
+    tk.style.fontSize = '24px';
     tk.style.color = 'rgba(255,255,255,0.4)';
     show(tk, animate, 0);
     // Grid line
@@ -459,12 +459,11 @@ function scene2_step0(animate) {
 function scene2_step1(animate) {
   // GDP per capita line (flat then declining)
   var chartX = 130;
-  var chartY = 80;
+  var chartY = 90;
   var chartW = 650;
-  var chartH = 350;
+  var chartH = 330;
   var baseY = chartY + chartH * 0.625; // 100 level
 
-  // GDP per capita: roughly flat 2015-2019, dip in 2020, slight recovery, then decline from 2022
   var gdpPoints = [
     [0, 0], [0.1, 2], [0.2, 3], [0.3, 4], [0.4, 5],
     [0.45, -8], [0.5, -3], [0.55, 2], [0.6, 3],
@@ -482,18 +481,18 @@ function scene2_step1(animate) {
     prevY = y;
   }
 
-  var gdpLbl = addOverlay('gdplbl', 'GDP Per Capita', 600, 370, 'label-text');
+  var gdpLbl = addOverlay('gdplbl', 'GDP Per Capita', 560, 355, 'label-text');
   gdpLbl.style.color = ACCENT1;
-  gdpLbl.style.fontSize = '20px';
+  gdpLbl.style.fontSize = '34px';
   show(gdpLbl, animate, 200);
 }
 
 function scene2_step2(animate) {
   // Population growth line (accelerating upward)
   var chartX = 130;
-  var chartY = 80;
+  var chartY = 90;
   var chartW = 650;
-  var chartH = 350;
+  var chartH = 330;
   var baseY = chartY + chartH * 0.625;
 
   var popPoints = [
@@ -513,22 +512,22 @@ function scene2_step2(animate) {
     prevY = y;
   }
 
-  var popLbl = addOverlay('poplbl', 'Population Growth', 580, 140, 'label-text');
+  var popLbl = addOverlay('poplbl', 'Population Growth', 530, 115, 'label-text');
   popLbl.style.color = SUCCESS;
-  popLbl.style.fontSize = '20px';
+  popLbl.style.fontSize = '34px';
   show(popLbl, animate, 200);
 }
 
 function scene2_step3(animate) {
   // Annotation
-  var ann = addOverlay('ann2', 'Per-capita recession<br>since 2022', 550, 270, 'highlight-text');
-  ann.style.fontSize = '22px';
+  var ann = addOverlay('ann2', 'Per-capita recession<br>since 2022', 490, 240, 'highlight-text');
+  ann.style.fontSize = '36px';
   ann.style.color = SECONDARY;
   ann.style.textAlign = 'center';
   show(ann, animate, 100);
 
   // Annotation arrow pointing to the divergence
-  drawArrow(570, 300, 520, 330, roughOpts(SECONDARY));
+  drawArrow(520, 290, 480, 320, roughOpts(SECONDARY));
 }
 
 // ═══════════════════════════════════════════════════════
@@ -542,13 +541,13 @@ function scene3_step0(animate) {
     { type: 'rect', x: 780, y: 480, w: 55, h: 35 }
   ]);
 
-  var lbl = addOverlay('s3lbl', 'Cost of Living Crisis', 30, 15, 'big-label');
+  var lbl = addOverlay('s3lbl', 'Cost of Living Crisis', 30, 10, 'big-label');
   show(lbl, animate, 0);
 
-  // Central icon: dollar sign in a circle (representing costs)
-  rc.circle(450, 280, 120, roughOpts(PRIMARY));
-  rc.circle(450, 280, 90, roughOpts(PRIMARY));
-  var dlr = addOverlay('dlr', '$', 425, 240, 'title-text');
+  // Central icon: dollar sign in a circle
+  rc.circle(450, 300, 120, roughOpts(PRIMARY));
+  rc.circle(450, 300, 90, roughOpts(PRIMARY));
+  var dlr = addOverlay('dlr', '$', 425, 258, 'title-text');
   dlr.style.color = PRIMARY;
   dlr.style.fontSize = '60px';
   show(dlr, animate, 0);
@@ -556,43 +555,44 @@ function scene3_step0(animate) {
 
 function scene3_step1(animate) {
   // Housing box
-  drawBox(60, 100, 200, 100, roughOpts(ACCENT1, ACCENT1));
-  rc.line(260, 150, 390, 250, roughOpts(WHITE));
-  var h1 = addOverlay('house', 'Housing', 105, 110, 'label-text');
+  drawBox(30, 100, 280, 140, roughOpts(ACCENT1, ACCENT1));
+  rc.line(310, 170, 390, 260, roughOpts(WHITE));
+  var h1 = addOverlay('house', 'Housing', 90, 105, 'label-text');
   h1.style.color = '#fff';
   show(h1, animate, 100);
-  var h2 = addOverlay('housep', 'Avg price $750K+<br>Rents doubled', 80, 145, 'explain-text');
-  h2.style.fontSize = '16px';
-  h2.style.color = 'rgba(255,255,255,0.9)';
-  h2.style.maxWidth = '180px';
+  var h2 = addOverlay('housep', 'Avg price $750K+<br>Rents doubled', 50, 155, 'explain-text');
+  h2.style.fontSize = '28px';
+  h2.style.color = '#fff';
+  h2.style.maxWidth = '250px';
   show(h2, animate, 200);
 }
 
 function scene3_step2(animate) {
   // Taxes box
-  drawBox(620, 100, 210, 100, roughOpts(SECONDARY, SECONDARY));
-  rc.line(620, 150, 510, 250, roughOpts(WHITE));
-  var t1 = addOverlay('tax', 'Taxes', 680, 110, 'label-text');
-  t1.style.color = '#333';
+  drawBox(590, 100, 280, 140, roughOpts(SECONDARY, SECONDARY));
+  rc.line(590, 170, 510, 260, roughOpts(WHITE));
+  var t1 = addOverlay('tax', 'Taxes', 670, 105, 'label-text');
+  t1.style.color = '#fff';
   show(t1, animate, 100);
-  var t2 = addOverlay('taxp', 'Highest marginal<br>rates in G7', 640, 145, 'explain-text');
-  t2.style.fontSize = '16px';
-  t2.style.color = '#333';
-  t2.style.maxWidth = '180px';
+  var t2 = addOverlay('taxp', 'Highest marginal<br>rates in G7', 610, 155, 'explain-text');
+  t2.style.fontSize = '28px';
+  t2.style.color = '#fff';
+  t2.style.maxWidth = '250px';
   show(t2, animate, 200);
 }
 
 function scene3_step3(animate) {
   // Groceries / essentials box
-  drawBox(280, 420, 340, 80, roughOpts(ACCENT2, ACCENT2));
-  rc.line(450, 340, 450, 420, roughOpts(WHITE));
-  var g1 = addOverlay('groc', 'Food & Essentials', 340, 430, 'label-text');
-  g1.style.color = '#333';
+  drawBox(230, 420, 440, 110, roughOpts(ACCENT2, ACCENT2));
+  rc.line(450, 360, 450, 420, roughOpts(WHITE));
+  var g1 = addOverlay('groc', 'Food & Essentials', 300, 425, 'label-text');
+  g1.style.color = '#fff';
+  g1.style.fontSize = '38px';
   show(g1, animate, 100);
-  var g2 = addOverlay('grocp', 'Young Canadians falling 8% behind inflation', 300, 465, 'explain-text');
-  g2.style.fontSize = '16px';
-  g2.style.color = '#333';
-  g2.style.maxWidth = '310px';
+  var g2 = addOverlay('grocp', 'Young Canadians falling 8% behind inflation', 260, 472, 'explain-text');
+  g2.style.fontSize = '28px';
+  g2.style.color = '#fff';
+  g2.style.maxWidth = '400px';
   show(g2, animate, 200);
 }
 
@@ -607,69 +607,69 @@ function scene4_step0(animate) {
     { type: 'line', x: 780, y: 490, x2: 850, y2: 510 }
   ]);
 
-  var lbl = addOverlay('s4lbl', 'Immigration Overload', 30, 15, 'big-label');
+  var lbl = addOverlay('s4lbl', 'Immigration Overload', 30, 10, 'big-label');
   show(lbl, animate, 0);
 }
 
 function scene4_step1(animate) {
   // Box 1: Mass immigration
-  drawBox(60, 140, 180, 70, roughOpts(ACCENT1, ACCENT1));
-  var b1 = addOverlay('imm', 'Mass Immigration', 75, 155, 'label-text');
+  drawBox(30, 100, 250, 80, roughOpts(ACCENT1, ACCENT1));
+  var b1 = addOverlay('imm', 'Mass Immigration', 42, 110, 'label-text');
   b1.style.color = '#fff';
-  b1.style.fontSize = '20px';
+  b1.style.fontSize = '34px';
   show(b1, animate, 100);
-  var d1 = addOverlay('immd', 'Temp residents: 3.3%<br>to 7.5% of population', 65, 225, 'explain-text');
-  d1.style.fontSize = '15px';
-  d1.style.maxWidth = '180px';
+  var d1 = addOverlay('immd', 'Temp residents: 3.3%<br>to 7.5% of population', 35, 195, 'explain-text');
+  d1.style.fontSize = '26px';
+  d1.style.maxWidth = '240px';
   show(d1, animate, 200);
 }
 
 function scene4_step2(animate) {
   // Arrow + Box 2: Housing pressure
-  drawArrow(240, 175, 300, 175, roughOpts(WHITE));
-  drawBox(310, 140, 170, 70, roughOpts(SECONDARY, SECONDARY));
-  var b2 = addOverlay('hpres', 'Housing Pressure', 320, 155, 'label-text');
-  b2.style.color = '#333';
-  b2.style.fontSize = '20px';
+  drawArrow(280, 140, 325, 140, roughOpts(WHITE));
+  drawBox(335, 100, 230, 80, roughOpts(SECONDARY, SECONDARY));
+  var b2 = addOverlay('hpres', 'Housing Pressure', 345, 110, 'label-text');
+  b2.style.color = '#fff';
+  b2.style.fontSize = '34px';
   show(b2, animate, 100);
-  var d2 = addOverlay('hpresd', 'Supply can\'t keep up<br>with demand surge', 315, 225, 'explain-text');
-  d2.style.fontSize = '15px';
-  d2.style.maxWidth = '170px';
+  var d2 = addOverlay('hpresd', 'Supply can\'t keep up<br>with demand surge', 340, 195, 'explain-text');
+  d2.style.fontSize = '26px';
+  d2.style.maxWidth = '230px';
   show(d2, animate, 200);
 }
 
 function scene4_step3(animate) {
   // Arrow + Box 3: Wage suppression
-  drawArrow(480, 175, 540, 175, roughOpts(WHITE));
-  drawBox(550, 140, 170, 70, roughOpts(ACCENT2, ACCENT2));
-  var b3 = addOverlay('wsup', 'Wage Suppression', 558, 155, 'label-text');
-  b3.style.color = '#333';
-  b3.style.fontSize = '20px';
+  drawArrow(565, 140, 610, 140, roughOpts(WHITE));
+  drawBox(620, 100, 250, 80, roughOpts(ACCENT2, ACCENT2));
+  var b3 = addOverlay('wsup', 'Wage Suppression', 630, 110, 'label-text');
+  b3.style.color = '#fff';
+  b3.style.fontSize = '34px';
   show(b3, animate, 100);
-  var d3 = addOverlay('wsupd', 'Cheap TFW labour<br>undercuts Canadians', 555, 225, 'explain-text');
-  d3.style.fontSize = '15px';
-  d3.style.maxWidth = '170px';
+  var d3 = addOverlay('wsupd', 'Cheap TFW labour<br>undercuts Canadians', 625, 195, 'explain-text');
+  d3.style.fontSize = '26px';
+  d3.style.maxWidth = '240px';
   show(d3, animate, 200);
 }
 
 function scene4_step4(animate) {
   // Big downward arrow to Brain Drain
-  drawArrow(450, 290, 450, 350, roughOpts(ACCENT1));
-  drawBox(300, 360, 300, 80, roughOpts(ACCENT1, ACCENT1));
-  var b4 = addOverlay('bdrain', 'Brain Drain', 380, 370, 'label-text');
+  drawArrow(450, 290, 450, 340, roughOpts(ACCENT1));
+  drawBox(260, 350, 380, 90, roughOpts(ACCENT1, ACCENT1));
+  var b4 = addOverlay('bdrain', 'Brain Drain', 355, 355, 'label-text');
   b4.style.color = '#fff';
-  b4.style.fontSize = '26px';
+  b4.style.fontSize = '40px';
   show(b4, animate, 100);
-  var d4 = addOverlay('bdraind', '27,000+ emigrated Q1 2025 alone. Top talent heading to the US.', 310, 410, 'explain-text');
-  d4.style.fontSize = '16px';
+  var d4 = addOverlay('bdraind', '27,000+ emigrated Q1 2025. Top talent heading to the US.', 275, 400, 'explain-text');
+  d4.style.fontSize = '26px';
   d4.style.color = '#fff';
-  d4.style.maxWidth = '280px';
+  d4.style.maxWidth = '350px';
   show(d4, animate, 200);
 
   // 60% label
-  var pct = addOverlay('pct60', '60% of Canadians say: "too many"', 250, 480, 'highlight-text');
+  var pct = addOverlay('pct60', '60% of Canadians say: "too many"', 180, 475, 'highlight-text');
   pct.style.color = SECONDARY;
-  pct.style.fontSize = '22px';
+  pct.style.fontSize = '36px';
   show(pct, animate, 400);
 }
 
@@ -683,53 +683,54 @@ function scene5_step0(animate) {
     { type: 'line', x: 50, y: 510, x2: 120, y2: 520 }
   ]);
 
-  var lbl = addOverlay('s5lbl', 'Canada vs United States', 30, 15, 'big-label');
+  var lbl = addOverlay('s5lbl', 'Canada vs United States', 30, 10, 'big-label');
+  lbl.style.fontSize = '50px';
   show(lbl, animate, 0);
 
   // Two column borders
-  drawBox(60, 75, 370, 420, roughOpts(WHITE));
-  drawBox(470, 75, 370, 420, roughOpts(WHITE));
+  drawBox(30, 80, 400, 440, roughOpts(WHITE));
+  drawBox(470, 80, 400, 440, roughOpts(WHITE));
 
   // VS circle
-  rc.circle(450, 285, 50, roughOpts(SECONDARY, SECONDARY));
-  var vs = addOverlay('vs', 'VS', 433, 268, 'label-text');
-  vs.style.color = '#333';
-  vs.style.fontSize = '22px';
+  rc.circle(450, 300, 50, roughOpts(SECONDARY, SECONDARY));
+  var vs = addOverlay('vs', 'VS', 430, 280, 'label-text');
+  vs.style.color = '#fff';
+  vs.style.fontSize = '34px';
   vs.style.fontWeight = '700';
   show(vs, animate, 0);
 }
 
 function scene5_step1(animate) {
   // Canada column header
-  var ch = addOverlay('cah', 'Canada', 170, 85, 'label-text');
+  var ch = addOverlay('cah', 'Canada', 155, 85, 'label-text');
   ch.style.color = ACCENT1;
-  ch.style.fontSize = '30px';
+  ch.style.fontSize = '40px';
   show(ch, animate, 100);
 
   // Canada bullets (negatives)
   var items = [
-    'Higher tax rates at every income level',
-    'Carbon tax on consumers (until 2025)',
-    'Capital investment down 8% of GDP',
-    'R&D spending declining (only G7 nation)',
+    'Higher taxes at every level',
+    'Carbon tax on consumers',
+    'Capital investment down 8%',
+    'R&D spending declining',
     'Productivity gap widening'
   ];
   for (var i = 0; i < items.length; i++) {
     // X mark
-    rc.line(80, 150 + i * 60, 92, 162 + i * 60, roughOpts(ACCENT1));
-    rc.line(80, 162 + i * 60, 92, 150 + i * 60, roughOpts(ACCENT1));
-    var it = addOverlay('ci' + i, items[i], 100, 145 + i * 60, 'explain-text');
-    it.style.fontSize = '17px';
-    it.style.maxWidth = '310px';
+    rc.line(50, 155 + i * 75, 62, 167 + i * 75, roughOpts(ACCENT1));
+    rc.line(50, 167 + i * 75, 62, 155 + i * 75, roughOpts(ACCENT1));
+    var it = addOverlay('ci' + i, items[i], 72, 148 + i * 75, 'explain-text');
+    it.style.fontSize = '28px';
+    it.style.maxWidth = '340px';
     show(it, animate, 150 + i * 80);
   }
 }
 
 function scene5_step2(animate) {
   // US column header
-  var uh = addOverlay('ush', 'United States', 560, 85, 'label-text');
+  var uh = addOverlay('ush', 'United States', 555, 85, 'label-text');
   uh.style.color = SUCCESS;
-  uh.style.fontSize = '30px';
+  uh.style.fontSize = '40px';
   show(uh, animate, 100);
 
   // US bullets (advantages)
@@ -742,11 +743,11 @@ function scene5_step2(animate) {
   ];
   for (var i = 0; i < items.length; i++) {
     // Checkmark
-    rc.line(490, 157 + i * 60, 496, 163 + i * 60, roughOpts(SUCCESS));
-    rc.line(496, 163 + i * 60, 508, 149 + i * 60, roughOpts(SUCCESS));
-    var it = addOverlay('ui' + i, items[i], 515, 145 + i * 60, 'explain-text');
-    it.style.fontSize = '17px';
-    it.style.maxWidth = '310px';
+    rc.line(490, 162 + i * 75, 496, 168 + i * 75, roughOpts(SUCCESS));
+    rc.line(496, 168 + i * 75, 508, 154 + i * 75, roughOpts(SUCCESS));
+    var it = addOverlay('ui' + i, items[i], 518, 148 + i * 75, 'explain-text');
+    it.style.fontSize = '28px';
+    it.style.maxWidth = '340px';
     show(it, animate, 150 + i * 80);
   }
 }
@@ -762,78 +763,78 @@ function scene6_step0(animate) {
     { type: 'rect', x: 790, y: 60, w: 50, h: 30 }
   ]);
 
-  var lbl = addOverlay('s6lbl', 'Strangled by Red Tape', 30, 15, 'big-label');
+  var lbl = addOverlay('s6lbl', 'Strangled by Red Tape', 30, 10, 'big-label');
   show(lbl, animate, 0);
 
   // Central "Canada Inc." building icon
-  drawBox(370, 180, 160, 200, roughOpts(PRIMARY, PRIMARY));
+  drawBox(370, 200, 160, 200, roughOpts(PRIMARY, PRIMARY));
   // Windows on building
-  drawBox(390, 200, 35, 30, roughOpts(DIM));
-  drawBox(475, 200, 35, 30, roughOpts(DIM));
-  drawBox(390, 250, 35, 30, roughOpts(DIM));
-  drawBox(475, 250, 35, 30, roughOpts(DIM));
-  drawBox(390, 300, 35, 30, roughOpts(DIM));
-  drawBox(475, 300, 35, 30, roughOpts(DIM));
+  drawBox(390, 220, 35, 30, roughOpts(DIM));
+  drawBox(475, 220, 35, 30, roughOpts(DIM));
+  drawBox(390, 270, 35, 30, roughOpts(DIM));
+  drawBox(475, 270, 35, 30, roughOpts(DIM));
+  drawBox(390, 320, 35, 30, roughOpts(DIM));
+  drawBox(475, 320, 35, 30, roughOpts(DIM));
   // Door
-  drawBox(430, 340, 40, 40, roughOpts(DIM));
+  drawBox(430, 360, 40, 40, roughOpts(DIM));
   // Roof
-  rc.line(360, 180, 450, 140, roughOpts(PRIMARY));
-  rc.line(450, 140, 540, 180, roughOpts(PRIMARY));
+  rc.line(360, 200, 450, 160, roughOpts(PRIMARY));
+  rc.line(450, 160, 540, 200, roughOpts(PRIMARY));
 
-  var bldg = addOverlay('bldg', 'Canada Inc.', 395, 350, 'label-text');
+  var bldg = addOverlay('bldg', 'Canada Inc.', 385, 365, 'label-text');
   bldg.style.color = '#fff';
-  bldg.style.fontSize = '18px';
+  bldg.style.fontSize = '30px';
   show(bldg, animate, 0);
 }
 
 function scene6_step1(animate) {
   // Capital Investment satellite
-  drawBox(60, 100, 220, 80, roughOpts(ACCENT1, ACCENT1));
-  rc.line(280, 140, 370, 220, roughOpts(WHITE));
-  var c1 = addOverlay('capinv', 'Capital Investment', 80, 108, 'label-text');
+  drawBox(30, 100, 280, 100, roughOpts(ACCENT1, ACCENT1));
+  rc.line(310, 150, 370, 240, roughOpts(WHITE));
+  var c1 = addOverlay('capinv', 'Capital Investment', 42, 102, 'label-text');
   c1.style.color = '#fff';
-  c1.style.fontSize = '20px';
+  c1.style.fontSize = '34px';
   show(c1, animate, 100);
-  var c1d = addOverlay('capinvd', 'Down 8% of GDP<br>(2013-2023)', 90, 140, 'explain-text');
-  c1d.style.fontSize = '16px';
-  c1d.style.color = 'rgba(255,255,255,0.9)';
-  c1d.style.maxWidth = '200px';
+  var c1d = addOverlay('capinvd', 'Down 8% of GDP<br>(2013-2023)', 55, 148, 'explain-text');
+  c1d.style.fontSize = '26px';
+  c1d.style.color = '#fff';
+  c1d.style.maxWidth = '250px';
   show(c1d, animate, 200);
 }
 
 function scene6_step2(animate) {
   // R&D satellite
-  drawBox(620, 100, 220, 80, roughOpts(SECONDARY, SECONDARY));
-  rc.line(620, 140, 530, 220, roughOpts(WHITE));
-  var r1 = addOverlay('rnd', 'R&D Spending', 660, 108, 'label-text');
-  r1.style.color = '#333';
-  r1.style.fontSize = '20px';
+  drawBox(590, 100, 280, 100, roughOpts(SECONDARY, SECONDARY));
+  rc.line(590, 150, 530, 240, roughOpts(WHITE));
+  var r1 = addOverlay('rnd', 'R&D Spending', 625, 102, 'label-text');
+  r1.style.color = '#fff';
+  r1.style.fontSize = '34px';
   show(r1, animate, 100);
-  var r1d = addOverlay('rndd', 'Only G7 country<br>where it\'s declining', 640, 140, 'explain-text');
-  r1d.style.fontSize = '16px';
-  r1d.style.color = '#333';
-  r1d.style.maxWidth = '200px';
+  var r1d = addOverlay('rndd', 'Only G7 country<br>where it\'s declining', 610, 148, 'explain-text');
+  r1d.style.fontSize = '26px';
+  r1d.style.color = '#fff';
+  r1d.style.maxWidth = '250px';
   show(r1d, animate, 200);
 }
 
 function scene6_step3(animate) {
   // Overregulation satellite
-  drawBox(200, 420, 250, 80, roughOpts(ACCENT2, ACCENT2));
-  rc.line(390, 380, 340, 420, roughOpts(WHITE));
-  var o1 = addOverlay('overreg', 'Overregulation', 245, 428, 'label-text');
-  o1.style.color = '#333';
-  o1.style.fontSize = '20px';
+  drawBox(150, 430, 340, 100, roughOpts(ACCENT2, ACCENT2));
+  rc.line(390, 400, 350, 430, roughOpts(WHITE));
+  var o1 = addOverlay('overreg', 'Overregulation', 210, 432, 'label-text');
+  o1.style.color = '#fff';
+  o1.style.fontSize = '34px';
   show(o1, animate, 100);
-  var o1d = addOverlay('overregd', 'Telecom, energy, broadcasting &mdash; limited competition, slow growth', 205, 460, 'explain-text');
-  o1d.style.fontSize = '15px';
-  o1d.style.color = '#333';
-  o1d.style.maxWidth = '240px';
+  var o1d = addOverlay('overregd', 'Telecom, energy, broadcasting &mdash; limited competition', 165, 478, 'explain-text');
+  o1d.style.fontSize = '26px';
+  o1d.style.color = '#fff';
+  o1d.style.maxWidth = '320px';
   show(o1d, animate, 200);
 
   // Machinery decline callout
-  var mach = addOverlay('mach', 'Industrial machinery: -19%', 530, 450, 'highlight-text');
+  var mach = addOverlay('mach', 'Industrial machinery: -19%', 530, 470, 'highlight-text');
   mach.style.color = ACCENT1;
-  mach.style.fontSize = '20px';
+  mach.style.fontSize = '32px';
   show(mach, animate, 400);
 }
 
@@ -848,66 +849,71 @@ function scene7_step0(animate) {
     { type: 'line', x: 800, y: 60, x2: 860, y2: 80 }
   ]);
 
-  var lbl = addOverlay('s7lbl', 'Political & Cultural Drift', 30, 15, 'big-label');
+  var lbl = addOverlay('s7lbl', 'Political & Cultural Drift', 30, 10, 'big-label');
+  lbl.style.fontSize = '50px';
   show(lbl, animate, 0);
 
   // Timeline line
-  rc.line(80, 280, 820, 280, roughOpts(WHITE));
+  rc.line(80, 290, 820, 290, roughOpts(WHITE));
 }
 
 function scene7_step1(animate) {
   // Milestone 1: Carbon Tax (2019)
   var x1 = 180;
-  rc.circle(x1, 280, 16, roughOpts(SECONDARY, SECONDARY));
-  rc.line(x1, 271, x1, 160, roughOpts(SECONDARY));
-  var m1 = addOverlay('m1', 'Carbon Tax', x1 - 55, 120, 'label-text');
+  rc.circle(x1, 290, 16, roughOpts(SECONDARY, SECONDARY));
+  rc.line(x1, 281, x1, 170, roughOpts(SECONDARY));
+  var m1 = addOverlay('m1', 'Carbon Tax', x1 - 70, 120, 'label-text');
   m1.style.color = SECONDARY;
+  m1.style.fontSize = '36px';
   show(m1, animate, 100);
-  var m1d = addOverlay('m1d', '2019: Federal carbon<br>pricing begins. Costs<br>ripple through economy.', x1 - 65, 310, 'explain-text');
-  m1d.style.fontSize = '15px';
-  m1d.style.maxWidth = '150px';
+  var m1d = addOverlay('m1d', '2019: Federal carbon<br>pricing begins. Costs<br>ripple through economy.', x1 - 75, 320, 'explain-text');
+  m1d.style.fontSize = '24px';
+  m1d.style.maxWidth = '190px';
   show(m1d, animate, 200);
 }
 
 function scene7_step2(animate) {
   // Milestone 2: DEI Mandates
   var x2 = 380;
-  rc.circle(x2, 280, 16, roughOpts(ACCENT1, ACCENT1));
-  rc.line(x2, 289, x2, 400, roughOpts(ACCENT1));
-  var m2 = addOverlay('m2', 'DEI Mandates', x2 - 60, 410, 'label-text');
+  rc.circle(x2, 290, 16, roughOpts(ACCENT1, ACCENT1));
+  rc.line(x2, 299, x2, 410, roughOpts(ACCENT1));
+  var m2 = addOverlay('m2', 'DEI Mandates', x2 - 80, 420, 'label-text');
   m2.style.color = ACCENT1;
+  m2.style.fontSize = '36px';
   show(m2, animate, 100);
-  var m2d = addOverlay('m2d', '98% of university job<br>postings require DEI.<br>1 in 5 UBC jobs restrict<br>by identity.', x2 - 70, 120, 'explain-text');
-  m2d.style.fontSize = '15px';
-  m2d.style.maxWidth = '160px';
+  var m2d = addOverlay('m2d', '98% of university job<br>postings require DEI.<br>1 in 5 UBC jobs restrict<br>by identity.', x2 - 85, 120, 'explain-text');
+  m2d.style.fontSize = '24px';
+  m2d.style.maxWidth = '200px';
   show(m2d, animate, 200);
 }
 
 function scene7_step3(animate) {
   // Milestone 3: Speech Concerns
   var x3 = 580;
-  rc.circle(x3, 280, 16, roughOpts(ACCENT2, ACCENT2));
-  rc.line(x3, 271, x3, 160, roughOpts(ACCENT2));
-  var m3 = addOverlay('m3', 'Speech Concerns', x3 - 70, 120, 'label-text');
+  rc.circle(x3, 290, 16, roughOpts(ACCENT2, ACCENT2));
+  rc.line(x3, 281, x3, 170, roughOpts(ACCENT2));
+  var m3 = addOverlay('m3', 'Speech Concerns', x3 - 90, 120, 'label-text');
   m3.style.color = ACCENT2;
+  m3.style.fontSize = '36px';
   show(m3, animate, 100);
-  var m3d = addOverlay('m3d', 'Online censorship bills.<br>Government control over<br>research topics flagged.', x3 - 75, 310, 'explain-text');
-  m3d.style.fontSize = '15px';
-  m3d.style.maxWidth = '170px';
+  var m3d = addOverlay('m3d', 'Online censorship bills.<br>Gov\'t control over<br>research topics flagged.', x3 - 90, 320, 'explain-text');
+  m3d.style.fontSize = '24px';
+  m3d.style.maxWidth = '200px';
   show(m3d, animate, 200);
 }
 
 function scene7_step4(animate) {
   // Milestone 4: Public Backlash
-  var x4 = 750;
-  rc.circle(x4, 280, 16, roughOpts(SUCCESS, SUCCESS));
-  rc.line(x4, 289, x4, 380, roughOpts(SUCCESS));
-  var m4 = addOverlay('m4', 'Backlash Builds', x4 - 65, 390, 'label-text');
+  var x4 = 770;
+  rc.circle(x4, 290, 16, roughOpts(SUCCESS, SUCCESS));
+  rc.line(x4, 299, x4, 390, roughOpts(SUCCESS));
+  var m4 = addOverlay('m4', 'Backlash Builds', x4 - 95, 400, 'label-text');
   m4.style.color = SUCCESS;
+  m4.style.fontSize = '34px';
   show(m4, animate, 100);
-  var m4d = addOverlay('m4d', 'Canadians reject woke<br>policies 2-to-1.<br>Counter-movement grows.', x4 - 75, 160, 'explain-text');
-  m4d.style.fontSize = '15px';
-  m4d.style.maxWidth = '160px';
+  var m4d = addOverlay('m4d', 'Canadians reject woke<br>policies 2-to-1.<br>Counter-movement grows.', x4 - 95, 170, 'explain-text');
+  m4d.style.fontSize = '24px';
+  m4d.style.maxWidth = '200px';
   show(m4d, animate, 200);
 }
 
@@ -923,65 +929,65 @@ function scene8_step0(animate) {
     { type: 'rect', x: 800, y: 480, w: 50, h: 30 }
   ]);
 
-  var lbl = addOverlay('s8lbl', 'The Perfect Storm', 30, 15, 'big-label');
+  var lbl = addOverlay('s8lbl', 'The Perfect Storm', 30, 10, 'big-label');
   show(lbl, animate, 0);
 }
 
 function scene8_step1(animate) {
   // Box 1: Economic Decline
-  drawBox(60, 80, 240, 130, roughOpts(ACCENT1, ACCENT1));
-  var b1 = addOverlay('econ', 'Economic Decline', 90, 90, 'label-text');
+  drawBox(30, 80, 270, 160, roughOpts(ACCENT1, ACCENT1));
+  var b1 = addOverlay('econ', 'Economic Decline', 42, 85, 'label-text');
   b1.style.color = '#fff';
-  b1.style.fontSize = '22px';
+  b1.style.fontSize = '34px';
   show(b1, animate, 100);
-  var b1d = addOverlay('econd', 'GDP per capita falling.<br>Productivity stagnant.<br>Investment fleeing.', 80, 125, 'explain-text');
-  b1d.style.fontSize = '16px';
-  b1d.style.color = 'rgba(255,255,255,0.9)';
-  b1d.style.maxWidth = '220px';
+  var b1d = addOverlay('econd', 'GDP per capita falling.<br>Productivity stagnant.<br>Investment fleeing.', 45, 128, 'explain-text');
+  b1d.style.fontSize = '26px';
+  b1d.style.color = '#fff';
+  b1d.style.maxWidth = '250px';
   show(b1d, animate, 200);
 }
 
 function scene8_step2(animate) {
   // Arrow + Box 2: Policy Failures
-  drawArrow(300, 145, 340, 145, roughOpts(WHITE));
-  drawBox(350, 80, 240, 130, roughOpts(SECONDARY, SECONDARY));
-  var b2 = addOverlay('policy', 'Policy Failures', 390, 90, 'label-text');
-  b2.style.color = '#333';
-  b2.style.fontSize = '22px';
+  drawArrow(300, 160, 335, 160, roughOpts(WHITE));
+  drawBox(345, 80, 240, 160, roughOpts(SECONDARY, SECONDARY));
+  var b2 = addOverlay('policy', 'Policy Failures', 365, 85, 'label-text');
+  b2.style.color = '#fff';
+  b2.style.fontSize = '34px';
   show(b2, animate, 100);
-  var b2d = addOverlay('policyd', 'Over-immigration.<br>Over-taxation.<br>Over-regulation.', 370, 125, 'explain-text');
-  b2d.style.fontSize = '16px';
-  b2d.style.color = '#333';
+  var b2d = addOverlay('policyd', 'Over-immigration.<br>Over-taxation.<br>Over-regulation.', 360, 128, 'explain-text');
+  b2d.style.fontSize = '26px';
+  b2d.style.color = '#fff';
   b2d.style.maxWidth = '220px';
   show(b2d, animate, 200);
 }
 
 function scene8_step3(animate) {
   // Arrow + Box 3: Cultural Shift
-  drawArrow(590, 145, 630, 145, roughOpts(WHITE));
-  drawBox(640, 80, 210, 130, roughOpts(ACCENT2, ACCENT2));
-  var b3 = addOverlay('cult', 'Cultural Shift', 675, 90, 'label-text');
-  b3.style.color = '#333';
-  b3.style.fontSize = '22px';
+  drawArrow(585, 160, 615, 160, roughOpts(WHITE));
+  drawBox(625, 80, 245, 160, roughOpts(ACCENT2, ACCENT2));
+  var b3 = addOverlay('cult', 'Cultural Shift', 650, 85, 'label-text');
+  b3.style.color = '#fff';
+  b3.style.fontSize = '34px';
   show(b3, animate, 100);
-  var b3d = addOverlay('cultd', 'DEI ideology.<br>Speech limits.<br>Brain drain south.', 660, 125, 'explain-text');
-  b3d.style.fontSize = '16px';
-  b3d.style.color = '#333';
-  b3d.style.maxWidth = '200px';
+  var b3d = addOverlay('cultd', 'DEI ideology.<br>Speech limits.<br>Brain drain south.', 645, 128, 'explain-text');
+  b3d.style.fontSize = '26px';
+  b3d.style.color = '#fff';
+  b3d.style.maxWidth = '220px';
   show(b3d, animate, 200);
 }
 
 function scene8_step4(animate) {
   // Takeaway box
-  drawBox(170, 280, 560, 200, roughOpts(PRIMARY, PRIMARY));
-  var tk = addOverlay('takeaway', 'The Takeaway', 350, 295, 'label-text');
+  drawBox(140, 290, 620, 220, roughOpts(PRIMARY, PRIMARY));
+  var tk = addOverlay('takeaway', 'The Takeaway', 330, 298, 'label-text');
   tk.style.color = '#fff';
-  tk.style.fontSize = '28px';
+  tk.style.fontSize = '42px';
   show(tk, animate, 100);
-  var tkd = addOverlay('takeawayd', 'Canada didn\'t decline because of one thing &mdash; it was a perfect storm of economic mismanagement, runaway immigration, ideological overreach, and a refusal to compete. The good news? Canadians are waking up. The question is whether it\'s too late.', 200, 340, 'explain-text');
-  tkd.style.fontSize = '18px';
+  var tkd = addOverlay('takeawayd', 'Canada didn\'t decline because of one thing &mdash; it was a perfect storm of economic mismanagement, runaway immigration, ideological overreach, and a refusal to compete. The question is whether it\'s too late.', 170, 350, 'explain-text');
+  tkd.style.fontSize = '28px';
   tkd.style.color = '#fff';
-  tkd.style.maxWidth = '500px';
+  tkd.style.maxWidth = '560px';
   tkd.style.textAlign = 'center';
   show(tkd, animate, 300);
 }
